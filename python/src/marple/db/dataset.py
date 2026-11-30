@@ -325,10 +325,13 @@ class Dataset(BaseModel):
         """
         response = self._client.get(f"/stream/{self.datastream_id}/dataset/{self.id}/backup")
         download_url = validate_response(response, "Download original file failed")["path"]
-        if not download_url.startswith("http"):
-            download_url = f"{self._client.api_url}/download/{download_url}"
 
-        target_path = Path(destination_folder) / parse.urlparse(download_url).path.rsplit("/")[1]
+        # A presigned S3 or Azure URL: the object key ends in the original file name. Only its last part, so a
+        # name can never point outside `destination_folder`
+        file_name = Path(parse.unquote(parse.urlparse(download_url).path)).name
+        if file_name in ("", ".", ".."):
+            file_name = f"dataset_{self.id}"
+        target_path = Path(destination_folder) / file_name
         request.urlretrieve(download_url, target_path)
         return target_path
 

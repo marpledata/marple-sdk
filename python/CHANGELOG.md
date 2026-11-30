@@ -31,6 +31,7 @@ Requires Marple DB 3.14 or later for everything listed under "Added".
 ### Fixed
 
 - Signals in the new `ARCHIVE` storage status no longer fail to load in `Dataset.get_signals`.
+- `Dataset.download` saves the original file under its own name, instead of under the first part of the storage path (such as `backup`).
 
 ## [3.7.0] - 2026-09-28
 
