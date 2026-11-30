@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Optional `PluginArgs` on `push_file` for per-file plugin arguments. If omitted, the stream default is used.
 
+### Fixed
+
+- `DB(api_url, api_key)` now defaults `datapool` to `"default"` (as `DB.from_config()` already did). Before, it was left empty, so dataset lookups such as the read-back at the end of `push_file` and `get_data` failed with 404 on `/datapool//dataset`.
+
 ## [0.3.1] - 2026-08-20
 
 ### Fixed

@@ -4,7 +4,7 @@ classdef DB
     api_url
     api_key
     workspace
-    datapool
+    datapool = "default"
     streams % Cache for available streams
   end
 
