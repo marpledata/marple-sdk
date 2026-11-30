@@ -266,6 +266,7 @@ def test_db_get_original(example_dataset: Dataset) -> None:
         file_path = example_dataset.download(destination_folder=tmp_path)
         p = Path(file_path)
         assert p.exists()
+        assert p.name == example_dataset.path
         assert p.stat().st_size == EXAMPLE_CSV.stat().st_size
 
 
