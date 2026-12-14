@@ -18,7 +18,7 @@ Run from the repo root, on an up-to-date `main`. Example uses `0.3.2`.
    - `git archive --format=zip --prefix=marple-matlab-0.3.2/ -o ../marple-matlab-0.3.2.zip matlab-v0.3.2:matlab`
    - Check `config.json` in the zip holds no real token.
 4. **GitHub Release** — https://github.com/marpledata/marple-sdk/releases/new
-   - Tag: `matlab-v0.3.2` (existing); title: `MATLAB SDK 0.3.2`
+   - Tag: `matlab-v0.3.2` (existing); title: `MATLAB SDK v0.3.2`
    - Notes: the 0.3.2 section of `CHANGELOG.md`
    - Attach the zip; untick "Set as latest release" so `mdb-cli-v*` stays latest
    - With `gh`: `gh release create matlab-v0.3.2 ../marple-matlab-0.3.2.zip -R marpledata/marple-sdk -t "MATLAB SDK 0.3.2" --notes-file notes.md --latest=false`
