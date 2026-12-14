@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.3.2] - 2026-12-14
+## [0.3.2](https://github.com/marpledata/marple-sdk/releases/tag/matlab-v0.3.2) - 2026-12-14
 
 ### Added
 
@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `DB(api_url, api_key)` now defaults `datapool` to `"default"` (as `DB.from_config()` already did). Before, it was left empty, so dataset lookups such as the read-back at the end of `push_file` and `get_data` failed with 404 on `/datapool//dataset`.
 
-## [0.3.1] - 2026-08-20
+## [0.3.1](https://github.com/marpledata/marple-sdk/releases/tag/matlab-v0.3.1) - 2026-08-20
 
 ### Fixed
 
@@ -27,7 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Multipart file uploads (`push_file` server mode) stream via a temp multipart body on disk, reducing memory use for large files.
 
-## [0.3.0] - 2026-08-17
+## [0.3.0](https://github.com/marpledata/marple-sdk/releases/tag/matlab-v0.3.0) - 2026-08-17
 
 First tagged release of the MATLAB client (`DB.m`).
 
@@ -45,6 +45,3 @@ First tagged release of the MATLAB client (`DB.m`).
 - `update_metadata(stream_name, dataset_id, metadata)` — merge dataset metadata.
 - `get_data(dataset_path, signal_name)` — download a signal as a table (`time` in ns).
 - `clear_cache()` — delete the local parquet cache.
-
-[0.3.1]: https://github.com/marpledata/marple-sdk/releases/tag/matlab-v0.3.1
-[0.3.0]: https://github.com/marpledata/marple-sdk/releases/tag/matlab-v0.3.0
